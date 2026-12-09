@@ -1,0 +1,14 @@
+{
+  "name": "visit-notes-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test scripts/api.test.mjs",
+    "dev": "node scripts/preview.mjs",
+    "start": "node scripts/preview.mjs"
+  },
+  "engines": {
+    "node": "24.22.3"
+  }
+}

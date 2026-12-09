@@ -1,0 +1,5 @@
+{
+  "visit": ["What should we talk about first?", "What are the next steps we agreed on?", "Can I get a written visit summary?"],
+  "follow": ["What are we checking at this visit?", "What should I write down before my next visit?", "How can I ask a question after I leave?"],
+  "test": ["What is the test meant to show?", "Do I need to do anything before it?", "When and how should I expect results?", "Who should I ask if I have questions afterward?"]
+}
