@@ -51,6 +51,32 @@ async function ask(message, selectedScenario) {
     return;
   }
   const intent=selectedScenario ? null : followupIntent(message,activeScenario);
+  if (!selectedScenario) {
+    if (!$('chat-consent').checked) {
+      $('prompt').value=message;
+      add('Visit guide','Check “Send my typed messages to OpenRouter” to chat with the model, or use a sample without sending your text.','bot');
+      return;
+    }
+    busy=true; $('send').disabled=true; $('clear').disabled=true; $('send').textContent='Thinking…';
+    try {
+      const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({message,consent:true}),signal:AbortSignal.timeout(23000)});
+      const data=await response.json();
+      if (!response.ok || data.mode!=='hosted' || typeof data.reply!=='string') {
+        $('prompt').value=message;
+        add('Visit guide',data.error || 'The model did not answer. Try again shortly.','bot');
+        return;
+      }
+      add('Hosted AI · '+data.model,data.reply,'bot');
+      $('mode').textContent='Model: '+data.model+' · no medical advice';
+    } catch {
+      $('prompt').value=message;
+      add('Visit guide','Can’t reach the model right now. Try again shortly.','bot');
+    } finally {
+      busy=false; $('send').disabled=false; $('clear').disabled=false; $('send').textContent='Send';
+    }
+    return;
+  }
   if (!selectedScenario && !intent) {
     const reply = localReply(message, activeScenario);
     if (reply) { add('Visit guide', reply, 'bot'); return; }
