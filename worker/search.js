@@ -35,31 +35,13 @@ async function searchHealth(query,send=fetch) {
   return results;
 }
 
-const hospitalCache=new Map();
-let hospitalMinute=0,hospitalCount=0;
-async function searchHospitals(zip,send=fetch) {
-  const now=Date.now(), minute=Math.floor(now/60000);
-  const cached=hospitalCache.get(zip);
-  if(cached&&cached.expires>now)return cached.results;
-  if(minute!==hospitalMinute){hospitalMinute=minute;hospitalCount=0;}
-  if(hospitalCount>=30)throw new Error('Directory busy');
-  hospitalCount++;
-  const url=new URL('https://data.cms.gov/provider-data/api/1/datastore/query/xubh-q36u/0');
-  url.search=new URLSearchParams({'conditions[0][property]':'zip_code','conditions[0][value]':zip,limit:'30'});
-  const res=await send(url,{redirect:'error',signal:AbortSignal.timeout(7500)});
-  if(!res.ok)throw new Error('Directory unavailable');
-  const {results}=await res.json();
-  if(!Array.isArray(results))throw new Error('Unexpected directory response');
-  const matches=results.filter(x=>x.zip_code===zip&&/^\d{6}$/.test(x.facility_id)&&typeof x.facility_name==='string')
-  .map(x=>{
-    const address=[x.address,x.citytown,x.state,x.zip_code].filter(y=>typeof y==='string').join(', ').slice(0,200);
-    const name=x.facility_name.slice(0,160);
-    return {name,address,phone:typeof x.telephone_number==='string'?x.telephone_number.slice(0,30):'',
-      emergencyServices:x.emergency_services==='Yes'?true:x.emergency_services==='No'?false:null,
-      listing:'https://www.medicare.gov/care-compare/details/hospital/'+x.facility_id+'/',
-      directions:'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',destination:name+' '+address})};
-  });
-  if(hospitalCache.size>=160)hospitalCache.delete(hospitalCache.keys().next().value);
-  hospitalCache.set(zip,{expires:now+12*3600000,results:matches});
-  return matches;
+// Public CMS Hospital General Information snapshot retrieved 2026-12-13.
+async function searchHospitals(zip) {
+  return (Object.hasOwn(hospitalDirectory,zip)?hospitalDirectory[zip]:[]).map(
+    ([id,name,street,city,state,phone,emergency])=>{
+      const address=[street,city,state,zip].filter(Boolean).join(', ');
+      return {name,address,phone,emergencyServices:emergency==='Yes'?true:emergency==='No'?false:null,
+        listing:'https://www.medicare.gov/care-compare/details/hospital/'+id+'/',
+        directions:'https://www.google.com/maps/dir/?'+new URLSearchParams({api:'1',destination:name+' '+address})};
+    });
 }

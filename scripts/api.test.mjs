@@ -149,3 +149,10 @@ test('hospital finder uses a valid ZIP only and returns directory results',async
  const r=await handler.fetch(new Request(base+'/api/hospitals?zip=92882'));
  assert.equal((await r.json()).results[0].name,'Test hospital');
 });
+
+test('published hospital snapshot returns the verified Corona listing',async()=>{
+ const r=await get('/api/hospitals?zip=92882');
+ const d=await r.json();
+ assert.equal(d.snapshotRetrieved,'2026-12-13');
+ assert.ok(d.results.some(x=>x.listing==='https://www.medicare.gov/care-compare/details/hospital/050329/'));
+});

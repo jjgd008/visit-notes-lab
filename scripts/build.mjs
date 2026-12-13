@@ -13,5 +13,5 @@ for (const [name, type] of Object.entries(names)) {
 assets['/']=assets['/index.html'];
 const guide = JSON.parse(await readFile('guide.json','utf8'));
 await mkdir('dist/server',{recursive:true});
-await writeFile('dist/server/index.js', (await readFile('worker/hosted.js','utf8'))+'\n'+(await readFile('worker/search.js','utf8'))+'\n'+(await readFile('worker/handler.js','utf8'))+
+await writeFile('dist/server/index.js', (await readFile('worker/hosted.js','utf8'))+'\n'+'const hospitalDirectory = '+(await readFile('worker/hospitals.json','utf8')).trim()+';\n'+(await readFile('worker/search.js','utf8'))+'\n'+(await readFile('worker/handler.js','utf8'))+
   '\nexport default createHandler('+JSON.stringify(assets)+', '+JSON.stringify(guide)+');\n');

@@ -24,7 +24,7 @@ export function createHandler(assets, guide, hosted = configuredHostedGuide(), o
         const zip=url.searchParams.get('zip');
         if(!/^\d{5}$/.test(zip||'')||Array.from(url.searchParams).length!==1)
           return json({error:'Enter a five-digit U.S. ZIP code.'},400);
-        try {return json({source:'Medicare Provider Data Catalog',results:await hospitals(zip)});}
+        try {return json({source:'Medicare Provider Data Catalog',snapshotRetrieved:'2026-12-13',results:await hospitals(zip)});}
         catch {return json({error:'The hospital directory is temporarily unavailable.'},503);}
       }
       if(url.pathname==='/api/search') {
