@@ -6,6 +6,7 @@
 <title>Resources | Visit Notes Lab</title>
 <link rel="stylesheet" href="./style.css">
 
+<script type="module" src="./search.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -15,6 +16,7 @@
 </div></header>
 <main class="wrap" id="main">
 <div class="page-intro"><p class="kicker">Visit preparation</p><h1>Resources</h1><p class="lead">Practical guides for your next appointment and a look at how Visit Notes Lab is built.</p></div>
+<section class="paper resource-search" id="health-search"><h2>Search health topics</h2><form id="health-search-form"><label for="health-topic">Topic or keyword</label><div><input id="health-topic" type="search" maxlength="80" placeholder="e.g. asthma" aria-describedby="search-privacy" required><button id="health-submit" class="primary" type="submit">Search</button></div><p class="fine" id="search-privacy">Search sends the topic to MedlinePlus.gov. Don’t include personal information.</p></form><p id="search-status" role="status"></p><ul id="search-results"></ul></section>
 <div class="resource-list">
 <a href="https://medlineplus.gov/talkingwithyourdoctor.html"><strong>Talking with your doctor</strong><span>MedlinePlus · Tips for preparing for an appointment</span></a>
 <a href="https://medlineplus.gov/evaluatinghealthinformation.html"><strong>Evaluating health information</strong><span>MedlinePlus · How to judge health information online</span></a>

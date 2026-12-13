@@ -25,3 +25,5 @@ With Node 24, run `npm test`. It builds the shared backend and checks the pages,
 Sources: [MedlinePlus](https://medlineplus.gov/talkingwithyourdoctor.html) and the [National 911 Program](https://www.911.gov/calling-911/).
 
 Built with AI coding assistance from Timmy. Check the competition’s disclosure rules before submitting.
+
+Health topic search uses the public [MedlinePlus Web Service](https://medlineplus.gov/about/developers/webservices/), not the chat model. It links directly to source pages.

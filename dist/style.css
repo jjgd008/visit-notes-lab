@@ -16,3 +16,5 @@ h1{letter-spacing:-.056em}
 .starter{min-height:44px}
 
 .project-credits{max-width:760px;padding:0 0 2rem}.project-credits p{margin-top:.65rem;color:var(--muted)}#chat-privacy{margin-top:.5rem}.chathead button{flex-shrink:0}
+
+.resource-search{max-width:760px;margin:0 0 1.25rem}.resource-search input{font:inherit;min-width:0;flex:1;border:1px solid var(--line);border-radius:.5rem;padding:.55rem .75rem;background:var(--page);color:var(--ink)}.resource-search .fine{margin-top:.5rem}.resource-search ul:empty{display:none}.resource-search li+li{margin-top:.35rem}
