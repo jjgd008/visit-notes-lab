@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "test": "npm run build && node --test scripts/api.test.mjs",
+    "test": "node render-demo.mjs --self-test",
     "dev": "node scripts/preview.mjs",
-    "start": "node scripts/preview.mjs"
+    "start": "node render-demo.mjs"
   },
   "engines": {
     "node": "24.22.3"

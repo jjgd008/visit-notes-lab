@@ -6,7 +6,7 @@ A student competition demo for practicing what to ask at a healthcare visit. Use
 
 Run `python3 server.py` and open <http://127.0.0.1:8790>. No model or external account is needed to try the practice questions. When Jaaiva Studio is running locally on port 8766 with a ready checkpoint, this adapter can ask it for questions for the selected fictional scenario. Unusable model responses are not shown.
 
-The hosted version has a small server API that returns prepared replies and labels them as examples, not AI. The browser sends a scenario ID, not what you type. There are no accounts or conversation storage in the app.
+The hosted demo uses a browser-side Naive Bayes classifier trained on 34 original fictional sample prompts. It classifies a topic or abstains. A small server API returns prepared replies and labels them as examples; the classifier does not generate medical advice. The browser sends a scenario ID, not what you type. There are no accounts or conversation storage in the app.
 
 ## Deploy on Render
 
@@ -14,7 +14,7 @@ The hosted version has a small server API that returns prepared replies and labe
 2. In the Render Dashboard, choose **New → Blueprint** and select the repository. The included `render.yaml` creates one Node web service on the free plan. Its build runs the tests; its health check is `/api/status`.
 3. Open the Render URL and try a practice scenario. The Render URL is public even though the source repo is private. Only fictional examples belong here. The free service can take longer to load after it goes idle.
 
-No GPU, database, API key, or model weights are needed for the hosted demo. This version serves prepared examples; it does not connect to your computer or run Jaaiva B1. To test the same startup locally, run `npm test && npm start`.
+No GPU, database, API key, or model weights are needed for the hosted demo. This version pairs its topic classifier with prepared examples. It does not connect to your computer or run Jaaiva B1. To test the same startup locally, run `npm test && npm start`.
 
 ## Test it
 
@@ -23,3 +23,7 @@ With Node 24, run `npm test`. It builds the shared backend and checks the pages,
 Sources: [MedlinePlus](https://medlineplus.gov/talkingwithyourdoctor.html) and the [National 911 Program](https://www.911.gov/calling-911/).
 
 Built with AI coding assistance from Timmy. Check the competition’s disclosure rules before submitting.
+
+## Hosted build
+
+`render-demo.mjs` is the tested, self-contained Render bundle. Its download on the Resources page contains the editable HTML, browser model, data, and API sources. The original static scaffolding remains available in the repository. The Render service runs `npm test` and `npm start`.
