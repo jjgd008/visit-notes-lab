@@ -14,3 +14,5 @@ h1{letter-spacing:-.056em}
 .bubble.bot{border:1px solid var(--line)}
 .kicker{text-transform:none;letter-spacing:.03em}
 .starter{min-height:44px}
+
+.project-credits{max-width:760px;padding:0 0 2rem}.project-credits p{margin-top:.65rem;color:var(--muted)}#chat-privacy{margin-top:.5rem}.chathead button{flex-shrink:0}

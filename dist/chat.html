@@ -14,21 +14,21 @@
 <nav aria-label="Main navigation"><a href="./index.html">Overview</a><a href="./chat.html" aria-current="page">Chat</a><a href="./model.html">Model</a><a href="./resources.html">Resources</a></nav>
 </div></header>
 <main class="wrap" id="main">
-<div class="page-intro"><p class="kicker">Interactive demo</p><h1>Let’s get ready for a visit</h1><p class="lead">Not sure what to ask? Pick an example and start with a few simple questions.</p></div>
+<div class="page-intro"><p class="kicker">Visit assistant</p><h1>Let’s get ready for a visit</h1><p class="lead">Start with a question of your own or choose an example below.</p></div>
 <div class="chat-layout">
 <section class="chat" aria-label="Visit preparation chat">
-<div class="chathead"><div><h2>Practice chat</h2><p id="mode" role="status">Checking connection…</p></div><button id="clear" type="button">Clear chat</button></div>
+<div class="chathead"><div><h2>Chat</h2><p id="mode" role="status">Checking connection…</p></div><button id="clear" type="button">Clear chat</button></div>
 <div id="thread" class="thread" role="log" aria-label="Messages" aria-live="polite">
-<div class="bubble bot"><strong>Resource guide</strong><p>Hi! Type a message to chat with the model, or pick a visit example.</p></div>
+<div class="bubble bot"><strong>Visit Notes Lab</strong><p>Hi! What would you like to prepare for?</p></div>
 </div>
 <div class="starters" aria-label="Example prompts">
 <button type="button" class="starter" data-example="Help me prepare questions for a first visit." data-scenario="visit">First visit</button>
 <button type="button" class="starter" data-example="What questions can I bring to a follow-up visit?" data-scenario="follow">Follow-up visit</button>
 <button type="button" class="starter" data-example="What questions can I ask a doctor about a lab test?" data-scenario="test">Lab test questions</button>
 </div>
-<form id="form"><label for="prompt">Chat with the model</label><div><textarea id="prompt" aria-describedby="chat-privacy" rows="2" maxlength="800" placeholder="Type a message, like “hi”" required></textarea><button class="primary" id="send" type="submit">Send</button></div><p class="fine" id="chat-privacy">Send shares your message with OpenRouter. Leave out identifying details and personal health information.</p></form>
+<form id="form"><label for="prompt">Your message</label><div><textarea id="prompt" aria-describedby="chat-privacy" rows="2" maxlength="800" placeholder="What should I bring to my first appointment?" required></textarea><button class="primary" id="send" type="submit">Send</button></div><p class="fine" id="chat-privacy">Send shares your message with OpenRouter. Leave out identifying details and personal health information.</p></form>
 </section>
-<aside class="note"><p class="kicker">Good to know</p><h2>Get ready for your visit</h2><p>Make a list of questions, organize what you want to cover, or practice how to ask it. Bring health decisions to your clinician.</p><p><a href="./model.html">What about the AI?</a></p><hr><p>In an emergency, call <a href="tel:911">911</a> in the U.S. or your local emergency number. Don’t wait for chat.</p></aside>
+<aside class="note"><p class="kicker">Good to know</p><h2>Get ready for your visit</h2><p>Make a list of questions, organize what you want to cover, or practice how to ask it. Bring health decisions to your clinician.</p><p><a href="./model.html">How the assistant works</a></p><hr><p>In an emergency, call <a href="tel:911">911</a> in the U.S. or your local emergency number. Don’t wait for chat.</p></aside>
 </div></main>
-<footer class="wrap"><span>Visit Notes Lab · Student competition prototype</span><span>Built with AI coding assistance from Timmy.</span></footer>
+<footer class="wrap"><span>Visit Notes Lab</span><a href="./resources.html#credits">Sources &amp; credits</a></footer>
 </body></html>

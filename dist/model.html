@@ -14,10 +14,10 @@
 <nav aria-label="Main navigation"><a href="./index.html">Overview</a><a href="./chat.html">Chat</a><a href="./model.html" aria-current="page">Model</a><a href="./resources.html">Resources</a></nav>
 </div></header>
 <main class="wrap" id="main">
-<div class="page-intro"><p class="kicker">Behind the demo</p><h1>The model</h1><p class="lead">See how a hosted language model helps prioritize visit questions.</p></div>
-<section class="model-grid">
-<div class="paper"><span class="pill" id="release-status">Separate research project</span><h2>Jaaiva B1</h2><p>About one billion parameters. First comes text pretraining, then chat tuning and tests of the model’s actual replies.</p><p id="release-detail">The repository has a model card. The evaluated checkpoint isn’t posted yet.</p><a class="button primary" href="https://huggingface.co/jjge007/jaaiva-b1-preview-gguf">Hugging Face model page</a><p class="fine">Private repository · sign in with access</p></div>
-<div class="note"><p class="kicker">What’s running now</p><h2>Hosted language model</h2><p>The demo uses free Gemma 4 31B, with free Nemotron 3.5 Lightning as a backup. Send passes typed messages to OpenRouter so the model can reply. Sample buttons send a scenario, not typed text. Leave out identifying and personal health details. The chat displays the actual responding model.</p><p>Without a hosted response, the browser topic matcher and prepared guide still work. Neither mode uses Jaaiva B1.</p><p>No clinical evaluation has been completed. This project isn’t for health decisions.</p></div>
+<div class="page-intro"><p class="kicker">Project design</p><h1>How it works</h1><p class="lead">A chat assistant that helps turn appointment concerns into questions you can bring with you.</p></div>
+<section class="model-grid" aria-label="Architecture and privacy">
+<div class="paper"><h2>From message to reply</h2><ol><li>Type a question or pick an appointment example.</li><li>A hosted language model writes a reply. The chat names the model that answered.</li><li>Pick the questions you want to bring to your visit.</li></ol><p><a class="button primary" href="./chat.html">Try the assistant</a></p></div>
+<div class="note"><h2>Models and privacy</h2><p>Typed chat uses Nemotron 3.5 Lightning through OpenRouter, with Gemma 4 31B as a fallback. The examples send a preset topic instead of typed text.</p><p>Leave out names, contact information, and personal health details. Use the replies to prepare for a conversation with your clinician.</p></div>
 </section></main>
-<footer class="wrap"><span>Visit Notes Lab · Student competition prototype</span><span>Built with AI coding assistance from Timmy.</span></footer>
+<footer class="wrap"><span>Visit Notes Lab</span><a href="./resources.html#credits">Sources &amp; credits</a></footer>
 </body></html>
