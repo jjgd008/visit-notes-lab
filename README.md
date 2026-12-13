@@ -27,3 +27,5 @@ Sources: [MedlinePlus](https://medlineplus.gov/talkingwithyourdoctor.html) and t
 Built with AI coding assistance from Timmy. Check the competition’s disclosure rules before submitting.
 
 Health topic search uses the public [MedlinePlus Web Service](https://medlineplus.gov/about/developers/webservices/), not the chat model. It links directly to source pages.
+
+The hospital finder uses the [CMS Medicare hospital directory](https://data.cms.gov/provider-data/dataset/xubh-q36u) for exact U.S. ZIP matches. It is not a distance ranking or a real-time availability tool.

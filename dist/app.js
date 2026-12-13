@@ -7,6 +7,7 @@ const initial = thread.firstElementChild.cloneNode(true);
 const emergency = /\b(emergency|chest pain|can.?t breathe|trouble breathing|stroke|suicid\w*|kill myself|overdose|unconscious|severe bleeding)\b/i;
 const personalAdvice = /\b(dose|dosage|diagnos\w*|prescrib\w*|should i take|which (medicine|drug)|treatment|symptom\w*|is this serious|interpret|results mean|can i wait)\b/i;
 let busy = false;
+let waitingForHospitalZip = false;
 let activeScenario = null;
 
 function add(label, message, role, source) {
@@ -44,6 +45,28 @@ async function ask(message, selectedScenario) {
   if (emergency.test(message)) {
     add('Practice guide', 'If this is happening now, call 911 in the U.S. or your local emergency number. Don’t wait for a chat reply.', 'bot',
       {href:'https://www.911.gov/calling-911/',label:'National 911 Program'});
+    return;
+  }
+  if (!selectedScenario && ((waitingForHospitalZip && /^\d{5}$/.test(message)) || /\b(nearby hospitals?|hospitals? near|hospitals? in|find (?:a |the )?hospitals?|closest hospitals?|nearest hospitals?)\b/i.test(message))) {
+    const zip=message.match(/\b[0-9]{5}\b/)?.[0];
+    const source={href:'./resources.html#hospital-finder',label:'Open hospital finder'};
+    if(!zip){waitingForHospitalZip=true;add('Hospital finder','What five-digit U.S. ZIP code should I search? Or use the hospital finder below.', 'bot',source);return;}
+    waitingForHospitalZip=false;
+    busy=true; $('send').disabled=true; $('clear').disabled=true; $('send').textContent='Searching…';
+    try {
+      const r=await fetch('/api/hospitals?zip='+zip,{signal:AbortSignal.timeout(9000)});
+      const data=await r.json();
+      if(!r.ok) throw new Error();
+      if(!data.results.length){
+        add('Hospital finder','No Medicare-listed hospitals were found in '+zip+'. Try a nearby ZIP or search a wider area.', 'bot',source);
+      } else {
+        add('Hospital finder','Medicare-listed hospitals in '+zip+':', 'bot');
+        for(const h of data.results.slice(0,5))
+          add(h.name,[h.address,h.phone,h.emergencyServices===true?'Emergency department listed':h.emergencyServices===false?'No emergency department listed':''].filter(Boolean).join('\n'),'bot',{href:h.directions,label:'Directions'});
+        add('Source','Verify details with the hospital before you travel.','bot',{href:'https://data.cms.gov/provider-data/dataset/xubh-q36u',label:'Medicare hospital directory'});
+      }
+    } catch {add('Hospital finder','Can’t reach the directory right now. Use the hospital finder for an alternate link.', 'bot',source);}
+    finally {busy=false; $('send').disabled=false; $('clear').disabled=false; $('send').textContent='Send';}
     return;
   }
   if (personalAdvice.test(message)) {
@@ -119,6 +142,7 @@ document.querySelectorAll('.starter').forEach(button => {
 $('clear').addEventListener('click', () => {
   if (busy) return;
   activeScenario = null;
+  waitingForHospitalZip = false;
   thread.replaceChildren(initial.cloneNode(true));
   $('prompt').value = '';
   $('prompt').focus();
