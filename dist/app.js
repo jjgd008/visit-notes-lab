@@ -30,7 +30,7 @@ async function checkStatus() {
     const response = await fetch('/api/status', {cache:'no-store', signal:AbortSignal.timeout(5000)});
     if (!response.ok) throw new Error();
     const state = await response.json();
-    $('mode').textContent = state.connected ? 'Hosted AI available · fictional scenarios only' :
+    $('mode').textContent = state.connected ? 'Hosted AI available' :
       'AI topic matcher · prepared replies';
   } catch {
     $('mode').textContent = 'Can’t reach the practice server right now';
@@ -52,11 +52,6 @@ async function ask(message, selectedScenario) {
   }
   const intent=selectedScenario ? null : followupIntent(message,activeScenario);
   if (!selectedScenario) {
-    if (!$('chat-consent').checked) {
-      $('prompt').value=message;
-      add('Visit guide','Check “Send my typed messages to OpenRouter” to chat with the model, or use a sample without sending your text.','bot');
-      return;
-    }
     busy=true; $('send').disabled=true; $('clear').disabled=true; $('send').textContent='Thinking…';
     try {
       const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
@@ -68,7 +63,7 @@ async function ask(message, selectedScenario) {
         return;
       }
       add('Hosted AI · '+data.model,data.reply,'bot');
-      $('mode').textContent='Model: '+data.model+' · no medical advice';
+      $('mode').textContent='Model: '+data.model;
     } catch {
       $('prompt').value=message;
       add('Visit guide','Can’t reach the model right now. Try again shortly.','bot');
@@ -102,7 +97,7 @@ async function ask(message, selectedScenario) {
     if (data.mode==='hosted') {
       add('Hosted AI · generated questions', data.reply, 'bot',
         {href:'https://medlineplus.gov/talkingwithyourdoctor.html',label:'More tips from MedlinePlus'});
-      $('mode').textContent = 'Model: '+data.model+' · fictional scenarios only';
+      $('mode').textContent = 'Model: '+data.model;
       return;
     }
     if (intent && data.mode === 'guide') { add('Visit guide · prepared reply', localReply(message,scenario), 'bot'); return; }
