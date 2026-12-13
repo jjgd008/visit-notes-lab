@@ -1,3 +1,5 @@
+import {localReply} from './conversation.js';
+import {classify} from './intent.js';
 'use strict';
 const $ = id => document.getElementById(id);
 const thread = $('thread');
@@ -5,6 +7,7 @@ const initial = thread.firstElementChild.cloneNode(true);
 const emergency = /\b(emergency|chest pain|can.?t breathe|trouble breathing|stroke|suicid\w*|kill myself|overdose|unconscious|severe bleeding)\b/i;
 const personalAdvice = /\b(dose|dosage|diagnos\w*|prescrib\w*|should i take|which (medicine|drug)|treatment|symptom\w*|is this serious|interpret|results mean|can i wait)\b/i;
 let busy = false;
+let activeScenario = null;
 
 function add(label, message, role, source) {
   const box = document.createElement('div'), who = document.createElement('strong'), body = document.createElement('p');
@@ -22,20 +25,13 @@ function add(label, message, role, source) {
   thread.scrollTop = thread.scrollHeight;
 }
 
-function classify(message) {
-  if (/\bfollow[ -]?up\b/i.test(message)) return 'follow';
-  if (/\b(test|lab|screening)\b/i.test(message)) return 'test';
-  if (/\b(visit|checkup|appointment|doctor)\b/i.test(message)) return 'visit';
-  return null;
-}
-
 async function checkStatus() {
   try {
     const response = await fetch('/api/status', {cache:'no-store', signal:AbortSignal.timeout(5000)});
     if (!response.ok) throw new Error();
     const state = await response.json();
-    $('mode').textContent = state.connected ? 'Local model · fictional examples only' :
-      'Example mode · prepared replies, not AI';
+    $('mode').textContent = state.connected ? 'Hosted AI available · fictional scenarios only' :
+      'AI topic matcher · prepared replies';
   } catch {
     $('mode').textContent = 'Can’t reach the practice server right now';
   }
@@ -54,9 +50,13 @@ async function ask(message, selectedScenario) {
     add('Practice guide', 'I can help you make a list of questions to ask. For advice about your own health, talk to a healthcare professional.', 'bot');
     return;
   }
+  if (!selectedScenario) {
+    const reply = localReply(message, activeScenario);
+    if (reply) { add('Visit guide', reply, 'bot'); return; }
+  }
   const scenario = selectedScenario || classify(message);
   if (!scenario) {
-    add('Practice guide', 'Try one of the three examples below. Start with First visit if you’re not sure.', 'bot');
+    add('Visit guide', activeScenario ? 'I can help with what to bring, what to say first, or what else to ask. Which would you like?' : 'Is this your first visit, a return visit, or a test? You can tell me in your own words.', 'bot');
     return;
   }
   busy = true;
@@ -70,8 +70,15 @@ async function ask(message, selectedScenario) {
     });
     if (!response.ok) throw new Error();
     const data = await response.json();
-    if (!['guide','model'].includes(data.mode) || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error();
-    add(data.mode === 'guide' ? 'Practice guide · example' : 'Jaaiva AI · draft questions', data.reply, 'bot',
+    if (!['guide','model','hosted'].includes(data.mode) || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error();
+    activeScenario = scenario;
+    if (data.mode==='hosted') {
+      add('Hosted AI · suggested first question', data.reply, 'bot',
+        {href:'https://medlineplus.gov/talkingwithyourdoctor.html',label:'More tips from MedlinePlus'});
+      $('mode').textContent = 'Model: '+data.model+' · fictional scenarios only';
+      return;
+    }
+    add(data.mode === 'guide' ? (selectedScenario ? 'Practice guide · example' : 'AI-matched topic · prepared example') : 'Experimental local model · draft questions', data.reply, 'bot',
       data.mode === 'guide' ? {href:'https://medlineplus.gov/talkingwithyourdoctor.html',label:'More tips from MedlinePlus'} : null);
   } catch {
     add('Practice guide', 'Couldn’t load the questions just now. Try this example again in a moment.', 'bot');
@@ -87,6 +94,7 @@ document.querySelectorAll('.starter').forEach(button => {
 });
 $('clear').addEventListener('click', () => {
   if (busy) return;
+  activeScenario = null;
   thread.replaceChildren(initial.cloneNode(true));
   $('prompt').value = '';
   $('prompt').focus();

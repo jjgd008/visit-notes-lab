@@ -5,7 +5,7 @@
 <meta name="description" content="A student AI competition prototype for practicing questions before a healthcare visit.">
 <title>Chat | Visit Notes Lab</title>
 <link rel="stylesheet" href="./style.css">
-<script src="./app.js" defer></script>
+<script type="module" src="./app.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,17 +19,17 @@
 <section class="chat" aria-label="Visit preparation chat">
 <div class="chathead"><div><h2>Practice chat</h2><p id="mode" role="status">Checking connection…</p></div><button id="clear" type="button">Clear chat</button></div>
 <div id="thread" class="thread" role="log" aria-label="Messages" aria-live="polite">
-<div class="bubble bot"><strong>Resource guide</strong><p>Hi! Is this a first visit, a follow-up, or a conversation about a test? Pick one below and we’ll get a short list started.</p></div>
+<div class="bubble bot"><strong>Resource guide</strong><p>Hi! Tell me what you’re getting ready for, or pick an example. You can ask follow-up questions once we get started.</p></div>
 </div>
 <div class="starters" aria-label="Example prompts">
 <button type="button" class="starter" data-example="Help me prepare questions for a fictional first visit." data-scenario="visit">First visit</button>
 <button type="button" class="starter" data-example="What questions can I bring to a fictional follow-up visit?" data-scenario="follow">Follow-up visit</button>
 <button type="button" class="starter" data-example="What questions can I ask a doctor about a fictional lab test?" data-scenario="test">Lab test questions</button>
 </div>
-<form id="form"><label for="prompt">Try your own practice prompt</label><div><textarea id="prompt" rows="2" maxlength="1000" placeholder="Example: Help me prepare for a fictional checkup" required></textarea><button class="primary" id="send" type="submit">Send</button></div></form>
+<form id="form"><label for="prompt">Try your own practice prompt</label><div><textarea id="prompt" rows="2" maxlength="1000" placeholder="Try “hi”, “I have a lab test”, or “what else should I ask?”" required></textarea><button class="primary" id="send" type="submit">Send</button></div></form>
 <p class="fine">Use made-up details only. The server receives just the scenario you picked, not what you typed.</p>
 </section>
-<aside class="note"><p class="kicker">Good to know</p><h2>Practice only</h2><p>This demo helps you make a list of questions, not find a diagnosis. For now, the hosted chat answers with prepared examples.</p><p><a href="./model.html">What about the AI?</a></p><hr><p>In an emergency, call <a href="tel:911">911</a> in the U.S. or your local emergency number. Don’t wait for chat.</p></aside>
+<aside class="note"><p class="kicker">Good to know</p><h2>Practice only</h2><p>This demo helps you make a list of questions, not find a diagnosis. When the hosted model is available, it picks the best first question from a prepared list. It never generates medical advice.</p><p><a href="./model.html">What about the AI?</a></p><hr><p>In an emergency, call <a href="tel:911">911</a> in the U.S. or your local emergency number. Don’t wait for chat.</p></aside>
 </div></main>
 <footer class="wrap"><span>Visit Notes Lab · Student competition prototype</span><span>Built with AI coding assistance from Timmy.</span></footer>
 </body></html>
