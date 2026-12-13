@@ -8,7 +8,7 @@ Run `python3 server.py` and open <http://127.0.0.1:8790>. No model or external a
 
 The hosted demo uses a browser-side Naive Bayes classifier trained on 34 original fictional sample prompts. It classifies a topic or abstains. A small server API returns prepared replies and labels them as examples; the classifier does not generate medical advice. The browser sends a scenario ID, not what you type. There are no accounts or conversation storage in the app.
 
-Hosted model setup: add `OPENROUTER_API_KEY` as a secret environment variable in Render, not in the repository. Only fixed, app-written fictional scenarios and prompts are sent. The model ranks prepared question choices; no generated clinical advice is rendered. This adapter tries the free Gemma route and then the free OpenRouter router if the model is unavailable. Without a key or available quota it returns the prepared guide.
+Hosted model setup: add `OPENROUTER_API_KEY` as a secret environment variable in Render, not in the repository. Only fixed, app-written fictional scenarios and prompts are sent. The model ranks prepared question choices; no generated clinical advice is rendered. Optionally add the dedicated `INKLING_OPENROUTER_API_KEY` with a non-resetting limit of $50 or less. The server checks the limit before paid calls. Inkling is never called with the free key; free Gemma and Free Models Router remain fallbacks. Without a key or available quota it returns the prepared guide.
 
 ## Deploy on Render
 
