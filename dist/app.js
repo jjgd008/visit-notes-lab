@@ -1,4 +1,4 @@
-import {localReply} from './conversation.js';
+import {localReply, followupIntent} from './conversation.js';
 import {classify} from './intent.js';
 'use strict';
 const $ = id => document.getElementById(id);
@@ -50,11 +50,12 @@ async function ask(message, selectedScenario) {
     add('Practice guide', 'I can help you make a list of questions to ask. For advice about your own health, talk to a healthcare professional.', 'bot');
     return;
   }
-  if (!selectedScenario) {
+  const intent=selectedScenario ? null : followupIntent(message,activeScenario);
+  if (!selectedScenario && !intent) {
     const reply = localReply(message, activeScenario);
     if (reply) { add('Visit guide', reply, 'bot'); return; }
   }
-  const scenario = selectedScenario || classify(message);
+  const scenario = selectedScenario || (intent ? activeScenario : classify(message));
   if (!scenario) {
     add('Visit guide', activeScenario ? 'I can help with what to bring, what to say first, or what else to ask. Which would you like?' : 'Is this your first visit, a return visit, or a test? You can tell me in your own words.', 'bot');
     return;
@@ -66,22 +67,24 @@ async function ask(message, selectedScenario) {
   try {
     const response = await fetch('/api/questions', {
       method:'POST', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({scenario}), signal:AbortSignal.timeout(25000)
+      body:JSON.stringify(intent ? {scenario,intent} : {scenario}), signal:AbortSignal.timeout(25000)
     });
     if (!response.ok) throw new Error();
     const data = await response.json();
     if (!['guide','model','hosted'].includes(data.mode) || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error();
     activeScenario = scenario;
     if (data.mode==='hosted') {
-      add('Hosted AI · suggested first question', data.reply, 'bot',
+      add('Hosted AI · generated questions', data.reply, 'bot',
         {href:'https://medlineplus.gov/talkingwithyourdoctor.html',label:'More tips from MedlinePlus'});
       $('mode').textContent = 'Model: '+data.model+' · fictional scenarios only';
       return;
     }
+    if (intent && data.mode === 'guide') { add('Visit guide · prepared reply', localReply(message,scenario), 'bot'); return; }
     add(data.mode === 'guide' ? (selectedScenario ? 'Practice guide · example' : 'AI-matched topic · prepared example') : 'Experimental local model · draft questions', data.reply, 'bot',
       data.mode === 'guide' ? {href:'https://medlineplus.gov/talkingwithyourdoctor.html',label:'More tips from MedlinePlus'} : null);
   } catch {
-    add('Practice guide', 'Couldn’t load the questions just now. Try this example again in a moment.', 'bot');
+    const fallback=intent ? localReply(message,scenario) : null;
+    add('Practice guide', fallback || 'Couldn’t load the questions just now. Try this example again in a moment.', 'bot');
   } finally {
     busy = false;
     buttons.forEach(b => b.disabled = false);

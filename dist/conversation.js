@@ -35,3 +35,13 @@ export function localReply(input, scenario) {
     return 'No problem. Is it your first appointment, are you going back, or are you preparing for a test?';
   return null;
 }
+
+export function followupIntent(input,scenario) {
+  if (!Object.hasOwn(next,scenario)) return null;
+  const reply=localReply(input,scenario);
+  if (reply===next[scenario]) return 'next';
+  if (reply===prepare[scenario]) return 'prepare';
+  if (reply===opening[scenario]) return 'wording';
+  if (reply?.startsWith('That question gives')) return 'explain';
+  return null;
+}
